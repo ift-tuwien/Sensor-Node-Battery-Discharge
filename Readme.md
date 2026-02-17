@@ -24,6 +24,23 @@ The basis of this operation is a [file located at the IFT data server](smb://dat
   - Maybe use [`numpy.polyfit()`](https://www.statology.org/creating-manipulating-polynomials-numpy/)
 - [ ] Determine function that maps data to battery status (0 – 1) instead of voltage
 
+# Script
+
+## Requirements
+
+In the text below we assume that you installed:
+
+- [just](https://just.systems) and
+- [uv](https://docs.astral.sh/uv/).
+
+## Usage
+
+Execute the following command in the root of the repository:
+
+```sh
+just
+```
+
 # Other Resources
 
 - [ICOtronic package issue](https://github.com/MyTooliT/ICOtronic/issues/29)
