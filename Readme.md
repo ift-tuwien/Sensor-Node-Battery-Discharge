@@ -10,6 +10,11 @@ The basis of this operation is a [file located at the IFT data server](smb://dat
 
 **Note:** Unfortunately this data file is rather large and not publicly available.
 
+# Initial Research
+
+- File is really large and [breaks tools such as HDFView](https://github.com/HDFGroup/hdfview/issues/466)
+- Displaying in [ICOweb](https://github.com/MyTooliT/ICOweb) works but takes considerable amount of time
+
 # ToDo
 
 - [ ] Resample data
