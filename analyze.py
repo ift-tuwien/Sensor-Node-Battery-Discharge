@@ -1,6 +1,7 @@
 # -- Imports ------------------------------------------------------------------
 
 from datetime import timedelta
+from math import ceil
 from pathlib import Path
 
 from matplotlib.pyplot import show, subplots
@@ -21,7 +22,7 @@ values = data["x"]
 duration = timedelta(seconds=timestamps.iloc[-1] - timestamps.iloc[0])
 print(f"\nDuration: {duration}")
 
-number_resampled_values = 10000
+number_resampled_values = ceil(duration.total_seconds())
 values_resampled = resample(values, num=number_resampled_values)
 timestamps_resampled = linspace(
     start=0.0, stop=duration.total_seconds(), num=number_resampled_values
