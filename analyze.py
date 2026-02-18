@@ -5,7 +5,7 @@ from pathlib import Path
 
 from matplotlib.pyplot import show, subplots
 from numpy import linspace
-from pandas import read_hdf
+from pandas import DataFrame, read_hdf
 from scipy.signal import resample
 
 # -- Path ---------------------------------------------------------------------
@@ -22,14 +22,23 @@ duration = timedelta(seconds=timestamps.iloc[-1] - timestamps.iloc[0])
 print(f"\nDuration: {duration}")
 
 number_resampled_values = 10000
-values_respampled = resample(values, num=number_resampled_values)
+values_resampled = resample(values, num=number_resampled_values)
+timestamps_resampled = linspace(
+    start=0.0, stop=duration.total_seconds(), num=number_resampled_values
+)
+
+resampled_data = DataFrame(
+    zip(timestamps_resampled, values_resampled),
+    columns=["Time", "Value"],
+)
+resampled_data.to_csv(filepath.with_suffix(".csv"), index=False)
 
 _, axes = subplots()
 axes.plot(
     linspace(
         start=0.0, stop=duration.total_seconds(), num=number_resampled_values
     ),
-    values_respampled,
+    values_resampled,
 )
 
 axes.set(
