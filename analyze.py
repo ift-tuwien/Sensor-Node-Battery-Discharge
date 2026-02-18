@@ -2,20 +2,40 @@
 
 from datetime import timedelta
 from pathlib import Path
-from scipy.signal import decimate
 
+from matplotlib.pyplot import show, subplots
+from numpy import linspace
 from pandas import read_hdf
+from scipy.signal import resample
 
 # -- Path ---------------------------------------------------------------------
 
 filename = "Battery Discharge.hdf5"
 filepath = Path("Documents") / filename
 data = read_hdf(filepath, key="acceleration")
-timestamps = data["timestamp"] / 1_000_000
+data["timestamp"] = data["timestamp"] / 1_000_000
+print(f"Data:\n{data}")
+
+timestamps = data["timestamp"]
 values = data["x"]
 duration = timedelta(seconds=timestamps.iloc[-1] - timestamps.iloc[0])
-print(f"Duration: {duration}")
-first = values.iloc[0]
-last = values.iloc[-1]
-print(f"100%: {first}")
-print(f"0%: {last}")
+print(f"\nDuration: {duration}")
+
+number_resampled_values = 10000
+values_respampled = resample(values, num=number_resampled_values)
+
+_, axes = subplots()
+axes.plot(
+    linspace(
+        start=0.0, stop=duration.total_seconds(), num=number_resampled_values
+    ),
+    values_respampled,
+)
+
+axes.set(
+    xlabel="Time [s]",
+    ylabel="Voltage",
+    title="Battery Discharge STH",
+)
+axes.grid()
+show()
